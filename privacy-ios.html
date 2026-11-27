@@ -45,7 +45,7 @@
 <a class="home-link" href="index.html">&larr; Rider Wave legal documents</a>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: November 19, 2026 &middot; Applies to Rider Wave for iPhone</p>
+<p class="updated">Last updated: November 27, 2026 &middot; Applies to Rider Wave for iPhone</p>
 
 <div class="note">
   <strong>Plain-language summary:</strong> Rider Wave has no analytics and no advertising, and you can use it without an account. Without an account, your rides, routes and saved places stay on your iPhone. Some map features can be answered by the Rider Wave Server, which we run ourselves. When you use those, the server sees your IP address and the location or search text needed to answer, and keeps a basic access log, without those contents, for a short time, usually a few days. We never sell personal information. We may sell or license combined, anonymous ride-path data from all riders together, never data about you as an individual (section 8). We give information to law enforcement only when the law requires it (section 14), and police officers can use Rider Wave like any other rider (section 15). Rider Wave accounts, profiles, business profiles and community features are optional and still being tested. If you create an account, the information you add, and anything you choose to share such as your location, heading, speed, route or destination, is stored on our server and may be seen by other riders. While these features are still being tested, the privacy settings that limit who sees it may not work correctly, so treat anything you add to an account as visible to other riders. Section 13 explains this in full. You must be 16 or older to create an account. By using Rider Wave you accept this policy as part of the Terms of Use.
@@ -67,7 +67,7 @@
   <li>Badges you have earned and what you chose to show of them (kept on the phone; nothing about badges is sent to anyone)</li>
   <li>Saved places (home, work, favorites, recent searches and destinations)</li>
   <li>Map pictures and weather data that the map keeps on your phone so it loads faster</li>
-  <li>Diagnostic log (on by default; you can turn it off in Settings → Developer): the app keeps a limited, rolling log of what it is doing, including your precise position and the time of each point, so problems can be investigated. It is held on your iPhone and leaves it only if you export it and choose where to send it; turning it off stops new entries</li>
+  <li>Diagnostic log (on by default; you can turn it off in Settings → Test User Custom Development Settings): the app keeps a limited, rolling log of what it is doing, including your precise position and the time of each point, so problems can be investigated. It is held on your iPhone and leaves it only if you export it and choose where to send it; turning it off stops new entries</li>
   <li>Whether a route ended on its own when you arrived, so the app can ask what you want to do with it the next time you open it</li>
   <li>App settings</li>
 </ul>
@@ -82,7 +82,7 @@
 
 <h2>4. The Rider Wave Server</h2>
 <p>
-  Rider Wave runs its own self-hosted server, operated by the app's developer on its own hardware in the United States, that can answer some map requests so that fewer of them go to outside companies. These features are listed below. All of them can be turned off in Settings → Developer; they are on by default in this version.
+  Rider Wave runs its own self-hosted server, operated by the app's developer on its own hardware in the United States, that can answer some map requests so that fewer of them go to outside companies. These features are listed below. All of them can be turned off in Settings → Test User Custom Development Settings; they are on by default in this version.
 </p>
 <ul>
   <li>Routes (on by default): the start, stops and destination of a route that lies within Florida and Kentucky, and the direction you are heading when you are moving (so the route starts the right way), are sent so the server can calculate it. If you ask for a way home that avoids highways or tolls, or that uses different roads from the ride, the app sends the same kind of request; for "different roads" it also sends up to 40 points along the roads you just rode, so the server can steer away from them. Other routes use the public routing services in section 6.</li>
@@ -93,6 +93,9 @@
   <li>Traffic rerouting suggestions (on by default): see section 5.</li>
 </ul>
 <p>
+  Where place data comes from. The server's place search is built from OpenStreetMap and, where the server has it, places data from the Overture Maps Foundation (businesses contributed by Meta, Microsoft, Foursquare and others). The server holds this data itself; your search text and position are answered by the Rider Wave Server and are not sent to Overture or to the companies that contributed the data. These sources are credited in the app under Settings → About → Credits.
+</p>
+<p>
   What the server records. Its access log keeps your IP address, the date and time, the type of request, the web address path, the response status, its size, how long it took and a few other technical details of the connection. For radar the path includes the map tile coordinates, so the log can show roughly which area was viewed. The log does not record the contents of requests (route coordinates, search text), your request headers, or query strings. Log entries are kept for a short time, usually a few days, and then deleted. The log is rotated by size, so on a very quiet server an entry could stay longer, but we aim to keep none for more than about a week. We use them only to keep the server secure, to limit abuse (for example, too many requests from one address) and to fix problems.
 </p>
 <p>
@@ -101,7 +104,7 @@
 
 <h2>5. Traffic rerouting suggestions and HERE</h2>
 <p>
-  Unless you turn off "Traffic rerouting suggestions" (Settings → Developer), while you are navigating Rider Wave sends your current position, the direction you are heading when you are moving, your destination, a few points along your route and roughly how far you have left to go to the Rider Wave Server every few minutes. The server asks HERE Technologies, a traffic data provider, for current traffic along that route and sends back only whether there is a slowdown and a possible faster route.
+  Unless you turn off "Traffic rerouting suggestions" (Settings → Test User Custom Development Settings), while you are navigating Rider Wave sends your current position, the direction you are heading when you are moving, your destination, a few points along your route and roughly how far you have left to go to the Rider Wave Server every few minutes. The server asks HERE Technologies, a traffic data provider, for current traffic along that route and sends back only whether there is a slowdown and a possible faster route.
 </p>
 <p>
   With the same switch on, the map also shows traffic on your route: when you look at a route before starting it, and every few minutes while you navigate, the app asks the Rider Wave Server for traffic in a few map squares of about 30 km that your route passes through (only the squares, not your position or destination). The server asks HERE for slow roads, closures, crashes and roadworks in those squares and passes them back, and the app draws them on the map. The server keeps these answers in memory for about two minutes and does not store them.
@@ -157,7 +160,7 @@
 <ul>
   <li>On your iPhone: until you delete it in Settings → Your data or delete the app.</li>
   <li>On the Rider Wave Server: access log entries are kept for a short time, usually a few days (we aim for no more than about a week), and then deleted. Without an account we store nothing else about you. If you have an account, section 13 lists what the server keeps and for how long.</li>
-  <li>You can turn off every server feature in Settings → Developer, deny or withdraw location permission in your system settings, or stop using the app.</li>
+  <li>You can turn off every server feature in Settings → Test User Custom Development Settings, deny or withdraw location permission in your system settings, or stop using the app.</li>
   <li>If you have an account, you can delete it in the app at any time (section 13).</li>
   <li>Map features are not linked to an account, so we generally cannot tell which log entries belong to you. If you would like to ask what we hold, or ask us to delete something, email us (section 12) and we will help where we can. If you live where privacy laws such as the California Consumer Privacy Act apply: we do not sell or share personal information. The combined ride-path data described in section 8 is not about any one person.</li>
 </ul>
