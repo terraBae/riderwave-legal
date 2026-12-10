@@ -15,15 +15,9 @@
     color: #1a1f28;
     background: #fff;
   }
-  @media (prefers-color-scheme: dark) {
-    body { color: #e7ebf0; background: #0e131b; }
-    a { color: #6db4ff; }
-    .note { background: #17202b; border-color: #2a3644; }
-    hr { border-color: #263140; }
-  }
   h1 { font-size: 1.7rem; margin-bottom: 0.25rem; }
   h2 { font-size: 1.15rem; margin-top: 2.25rem; }
-  .updated { color: #6b7684; font-size: 0.9rem; margin-bottom: 2rem; }
+  .updated { color: #4f5b69; font-size: 0.9rem; margin-bottom: 2rem; }
   .note {
     background: #f4f6f8;
     border: 1px solid #dde3e9;
@@ -37,6 +31,16 @@
   a { color: #1a5fd6; }
   hr { margin: 2.5rem 0; border: none; border-top: 1px solid #e2e6ea; }
   .home-link { display: inline-block; margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .fine { font-size: 0.85rem; color: #4f5b69; }
+  /* Dark mode comes LAST so it overrides the light rules above (it used to
+     come first, which left light boxes with near-white text). */
+  @media (prefers-color-scheme: dark) {
+    .fine, .updated, p.sub, a.card span { color: #aab5c3; }
+    body { color: #e7ebf0; background: #0e131b; }
+    a { color: #6db4ff; }
+    .note { background: #17202b; border-color: #2a3644; }
+    hr { border-color: #263140; }
+  }
 </style>
 </head>
 <body>
@@ -49,7 +53,7 @@
 <div class="note">
   <strong>In short:</strong>
   <p>
-    If an intimate image of you, including a realistic fake, is on Rider Wave and you did not agree to it being shared, tell us. We will remove it within 7 days of a valid request, and sooner when we can, and look for copies.
+    If an intimate image of you, including a realistic fake, is on Rider Wave and you did not agree to it being shared, tell us. We will remove it within 48 hours of a valid request, and sooner when we can, and look for copies.
   </p>
 </div>
 
@@ -74,7 +78,7 @@
 
 <h2>What we do</h2>
 <ul>
-  <li>We review a valid request and, if it is valid, remove the image within 7 days of receiving it, and sooner when we can.</li>
+  <li>We review a valid request and, if it is valid, remove the image within 48 hours of receiving it, and sooner when we can.</li>
   <li>We make reasonable efforts to find and remove identical copies on Rider Wave.</li>
   <li>We may suspend or delete the account that shared it.</li>
   <li>We keep your contact details confidential and do not tell the person who posted the image who reported it, other than as the law requires.</li>
@@ -97,7 +101,7 @@
 
 
 <hr>
-<p style="font-size:0.85rem; color:#8a94a1;">
+<p class="fine">
   This document is a good-faith, plain-language starting draft describing Rider Wave's
   actual current practices as of the date above. It is not a substitute for review by a
   qualified attorney.
