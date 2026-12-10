@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rider Wave — Legal</title>
 <style>
-  :root { color-scheme: light dark; }
+  :root { color-scheme: dark; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     max-width: 560px;
@@ -40,12 +40,11 @@
     margin-top: 0.25rem;
   }
   .fine { font-size: 0.85rem; color: #4f5b69; }
-  @media (prefers-color-scheme: dark) {
-    .fine, .updated, p.sub, a.card span { color: #aab5c3; }
-    body { color: #e7ebf0; background: #0e131b; }
-    a.card { background: #17202b; border-color: #2a3644; }
-    a.card:hover { border-color: #3d4d60; }
-  }
+  /* Dark is the default look (David, 2026-12-10); these come last so they win. */
+  .fine, .updated, p.sub, a.card span { color: #aab5c3; }
+  body { color: #e7ebf0; background: #0e131b; }
+  a.card { background: #17202b; border-color: #2a3644; }
+  a.card:hover { border-color: #3d4d60; }
 </style>
 </head>
 <body>

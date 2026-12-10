@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Use — Rider Wave</title>
 <style>
-  :root { color-scheme: light dark; }
+  :root { color-scheme: dark; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     max-width: 720px;
@@ -32,15 +32,14 @@
   hr { margin: 2.5rem 0; border: none; border-top: 1px solid #e2e6ea; }
   .home-link { display: inline-block; margin-bottom: 1.5rem; font-size: 0.95rem; }
   .fine { font-size: 0.85rem; color: #4f5b69; }
-  /* Dark mode comes LAST so it overrides the light rules above (it used to
-     come first, which left light boxes with near-white text). */
-  @media (prefers-color-scheme: dark) {
-    .fine, .updated, p.sub, a.card span { color: #aab5c3; }
-    body { color: #e7ebf0; background: #0e131b; }
-    a { color: #6db4ff; }
-    .note { background: #17202b; border-color: #2a3644; }
-    hr { border-color: #263140; }
-  }
+  /* Dark is the default look (David, 2026-12-10). These come after the light
+     rules above so they win (the other order left light boxes with near-white
+     text). */
+  .fine, .updated, p.sub, a.card span { color: #aab5c3; }
+  body { color: #e7ebf0; background: #0e131b; }
+  a { color: #6db4ff; }
+  .note { background: #17202b; border-color: #2a3644; }
+  hr { border-color: #263140; }
 </style>
 </head>
 <body>
