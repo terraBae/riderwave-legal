@@ -110,7 +110,7 @@
 <a class="home-link" href="index.html">&larr; Rider Wave legal documents</a>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: December 21, 2026 &middot; Applies to Rider Wave for Android and iPhone</p>
+<p class="updated">Last updated: December 22, 2026 &middot; Applies to Rider Wave for Android and iPhone</p>
 
 <div class="note">
   <strong>Plain-language summary</strong>
@@ -119,6 +119,7 @@
     <li>You can use Rider Wave without an account. Without one, your rides, routes and saved places stay on your phone.</li>
     <li>If you post a hazard report, its type, exact position and time are sent to our server and shown to all riders, without your name (section 6a).</li>
     <li>Some map features are answered by the Rider Wave Server, which we run ourselves. It sees your IP address and the location or search text needed to answer, and keeps a basic access log, without those contents, for a few days (section 4).</li>
+    <li>Test versions before version 4 also send us an anonymous diagnostic log, with your positions removed, so we can find and fix problems. It is deleted within 7 days, and you can turn it off (section 4).</li>
     <li>We never sell your personal information. We may sell or license combined, anonymous ride-path data from all riders together, never data about you as an individual (section 8).</li>
     <li>Today Rider Wave has no third-party analytics, crash-reporting or ad-network software, and shows no outside advertising. Local businesses will be able to pay to be shown in the app. They never receive your personal information, and we will not run analytics or ads of a kind this policy does not describe (sections 8 and 16).</li>
     <li>Accounts, profiles, business profiles and community features are optional and in beta. If you create an account, what you add and what you choose to share, such as your location, heading, speed, route or destination, is stored on our server and may be seen by other riders. Your location goes only to the friends you give access to, only while the app is open, and never near your saved Home and Work (section 13).</li>
@@ -149,7 +150,7 @@
   <li>Saved places (home, work, favorites, recent searches and destinations)</li>
   <li>The time you last opened your notifications list, so the app can mark what is new (only if you have an account; it is used only as described in section 13)</li>
   <li>Map pictures and weather data that the map keeps on your phone so it loads faster</li>
-  <li>Diagnostic log (on by default; you can turn it off in Settings → Test User Custom Development Settings): the app keeps a limited, rolling log of what it is doing, including your precise position and the time of each point, and the address of any picture that failed to load, so problems can be investigated. It is held on your phone and leaves it only if you export it and choose where to send it; turning it off stops new entries</li>
+  <li>Diagnostic log (on by default; you can turn it off in Settings → Test User Custom Development Settings): the app keeps a limited, rolling log of what it is doing, including your precise position and the time of each point, and the address of any picture that failed to load, so problems can be investigated. That full log is held on your phone for up to 7 days and leaves it only if you export it and choose where to send it; turning it off stops new entries. In test versions before version 4, an anonymous copy with the positions removed is also sent to the Rider Wave Server (section 4)</li>
   <li>Whether a route ended on its own when you arrived, so the app can ask what you want to do with it the next time you open it</li>
   <li>App settings</li>
 </ul>
@@ -167,10 +168,11 @@
   Rider Wave runs its own self-hosted server, operated by the app's developer on its own hardware in the United States, that can answer some map requests so that fewer of them go to outside companies. These features are listed below. All of them can be turned off in Settings → Test User Custom Development Settings; they are on by default in this version.
 </p>
 <ul>
-  <li>Routes (on by default): the start, stops and destination of a route that lies within Florida and Kentucky, and the direction you are heading when you are moving (so the route starts the right way), are sent so the server can calculate it. If you ask for a way home that avoids highways or tolls, or that uses different roads from the ride, the app sends the same kind of request; for "different roads" it also sends up to 40 points along the roads you just rode, so the server can steer away from them. Other routes use the public routing services in section 6.</li>
+  <li>Routes (on by default): the start, stops and destination of a route anywhere in the United States, and the direction you are heading when you are moving (so the route starts the right way), are sent so the server can calculate it. If you ask for a way home that avoids highways or tolls, or that uses different roads from the ride, the app sends the same kind of request; for "different roads" it also sends up to 40 points along the roads you just rode, so the server can steer away from them. Our server does not have maps for every state yet; that area is growing and may come to cover the whole country. A route it cannot calculate uses the public routing services in section 6 instead.</li>
   <li>Address search (on by default): your search text and your position, used to rank nearby results.</li>
   <li>Search as you type (on by default): the letters you have typed so far, and your position, to suggest places while you type. If you turn it off, searching works as before when you press Enter.</li>
   <li>Road name (on, while you ride in drive mode): your position, at most about once every 30 seconds and every 1,000 feet, is sent to look up the name of the road you are on for the small navigation card. It also gives the county and state for that card. It goes to the Rider Wave Server when address search is on, and to Nominatim (section 6) when it is off or the server does not answer. Nothing is kept with it.</li>
+  <li>Speed limit (on, while you ride in drive mode): your position and the direction you are heading are sent to the Rider Wave Server to look up the posted speed limit of the road you are on, about every 500 feet and at most every 5 seconds, and not while you are stopped. The server does not store or log them. It is off when address search is off.</li>
   <li>Weather radar (on by default): the radar map tiles for the area you are viewing.</li>
   <li>Traffic rerouting suggestions (on by default): see section 5.</li>
   <li>Hazard reports (section 6a): the server stores hazards and serves them to riders by map area. It does not store or log your position when you read them. Hazards along your route are worked out on your phone from those map areas, so your route is not sent for it.</li>
@@ -183,6 +185,9 @@
 </p>
 <p>
   What the server does not do for these map features. They do not need an account, are not linked to one, do not identify you, and are not used to build profiles of riders. The app contains a shared access key that stops strangers from using the server; it is the same for every copy of the app and does not identify you. Connections use HTTPS.
+</p>
+<p>
+  Anonymous diagnostic logs (test versions before version 4). While the diagnostic log (section 2) is on, the app sends the Rider Wave Server a reduced copy of it every few minutes, when you leave the app, and the next time you open it if something was left over. Before anything is sent, the app removes your positions, the direction you were heading and web addresses. What is sent is: the times of events, your speed and how accurate the GPS was, how smoothly the app ran, route calculations and errors, weather, traffic and hazard messages, the app version, and the version of your phone's operating system. It is not linked to your name or account. It carries a random code that is replaced every 7 days, so that parts of one ride can be read together. We use it only to find and fix problems. We delete it within 7 days and do not sell or share it. To stop it, turn off the diagnostic log in Settings → Test User Custom Development Settings. Settings → Your data → Erase all also deletes what the server holds.
 </p>
 
 <h2>5. Traffic rerouting suggestions and HERE</h2>
@@ -206,7 +211,7 @@
 <ul>
   <li>Nominatim / OpenStreetMap: address search and geocoding</li>
   <li>Valhalla and OSRM: route calculation</li>
-  <li>Overpass API (OpenStreetMap): places nearby, such as gas stations, and, while you ride, the posted speed limit of the road you are on (your position, at most about every 15 seconds)</li>
+  <li>Overpass API (OpenStreetMap): places nearby, such as gas stations</li>
   <li>Open-Meteo: weather</li>
   <li>U.S. National Weather Service (api.weather.gov): weather alerts</li>
   <li>RainViewer: radar imagery</li>
@@ -250,7 +255,7 @@
 
 <h2>8. Analytics, advertising and combined ride data</h2>
 <p>
-  Analytics and crash reports. Today Rider Wave includes no third-party analytics, crash-reporting or tracking software, and the app does not send us usage statistics. If we add analytics or crash reporting, we will describe here what it collects and who receives it before the update that adds it reaches riders, and it will not be tied to your name, handle, profile or account.
+  Analytics and crash reports. Today Rider Wave includes no third-party analytics, crash-reporting or tracking software, and the app does not send us usage statistics. The one thing it sends us about how it is working is the anonymous diagnostic log of test versions before version 4, which includes app errors (section 4). If we add any other analytics or crash reporting, we will describe here what it collects and who receives it before the update that adds it reaches riders, and it will not be tied to your name, handle, profile or account.
 </p>
 <p>
   Advertising by local businesses. Rider Wave does not show ads from ad networks and does not use advertising identifiers. We plan to let local businesses pay to be shown in the app, for example a business page, offer or notification placed on the map or in a feed, always marked as paid or promoted. Which placement you see may depend on what is on your screen or near the area you are viewing, and on the business's own settings. A business is never told who saw its placement or where you are, and only receives totals such as how many times it was shown or opened. We do not sell or give businesses or advertisers your personal information, we do not build advertising profiles of you, and we do not share your information with ad networks. You can ignore or hide any placement. This is being built and may not be available to you yet; if it needs data not described here, we will update this policy first.
@@ -265,11 +270,11 @@
 <h2>9. How long we keep data, and your choices</h2>
 <ul>
   <li>On your phone: until you delete it in Settings → Your data or delete the app.</li>
-  <li>On the Rider Wave Server: access log entries are kept for a short time, usually a few days (we aim for no more than about a week), and then deleted. Without an account we store nothing else about you. If you have an account, section 13 lists what the server keeps and for how long.</li>
+  <li>On the Rider Wave Server: access log entries are kept for a short time, usually a few days (we aim for no more than about a week), and then deleted. Anonymous diagnostic logs (section 4) are deleted within 7 days. Without an account we store nothing else about you. If you have an account, section 13 lists what the server keeps and for how long.</li>
   <li>You can turn off every server feature in Settings → Test User Custom Development Settings, deny or withdraw location permission in your system settings, or stop using the app.</li>
   <li>Hazard reports: shown until they fade (hours to weeks, depending on the type), kept hidden for 30 more days and then deleted; the scrambled reference to who posted or confirmed one, 7 days; the private trust number, 30 days after last use.</li>
   <li>If you have an account, you can delete it in the app at any time (section 13).</li>
-  <li>Direct messages: 90 days, or until you take one back. Zone chat messages: about an hour, in the server's memory only. A reported message: as section 14a describes (section 13b).</li>
+  <li>Direct messages and group chat messages: 90 days, or until you take one back. Zone chat messages: about an hour, in the server's memory only. A reported message: as section 14a describes (section 13b).</li>
   <li>Pictures and GIFs: the clean copies are kept until you delete the picture, the post it is on or your account; your private original is deleted about 7 days after the upload, unless the picture is hidden for review or kept as evidence (sections 13a and 14a).</li>
   <li>Map features are not linked to an account, so we generally cannot tell which log entries belong to you. If you would like to ask what we hold, or ask us to delete something, email us (section 12) and we will help where we can. If you live where privacy laws such as the California Consumer Privacy Act apply: we do not sell or share personal information. The combined ride-path data described in section 8 is not about any one person.</li>
 </ul>
@@ -315,7 +320,7 @@
   <li>Your phones and sign-ins: for each phone a name you choose, platform, app version, when it was last used, a public key created on your phone, and its sign-in sessions. The recovery code is never stored; only a protected check value of it, how and when you backed it up, an estimate of how strong it is, and records of recovery requests.</li>
   <li>The terms version you accepted and when, and a log of account events: created, recovery started, cancelled or completed, data export requested or downloaded, and actions a reviewer took on your account (such as a suspension or a business being verified). After you delete your account that log keeps only a scrambled form of the account's id that cannot be linked back to you.</li>
   <li>Your requests for a copy of your data: the server notes that you asked, so the download link works once within 24 hours. The copy itself is built when you download it and is not kept. The copy includes the groups you are in and your role in each, your friends and friend requests, and who you gave access to your location (never a position).</li>
-  <li>Your messaging settings: who can message you, the businesses you allow to message you, and whether you have said you are 18 or older (and when). Your direct messages are described in section 13b; your data export includes them.</li>
+  <li>Your messaging settings: who can message you, the businesses you allow to message you, and whether you have said you are 18 or older (and when). Your direct messages and group chats are described in section 13b; your data export includes your direct messages, and, for group chats, the chats you are in, your own messages and your own reactions.</li>
   <li>Counts of requests per internet address, held in the server's memory only, to slow down abuse; they are lost when the server restarts.</li>
 </ul>
 <p>
@@ -351,7 +356,7 @@
 
 <h2>13a. Pictures and GIFs (beta)</h2>
 <p>
-  Adding pictures is optional and in beta, and nothing in this section applies unless you add one. If you have an account you can add a profile picture, a header picture, a photo of each bike in your garage, up to 4 pictures on a post, and one picture on a comment. One of the 4 on a post can be a GIF, and so can the picture on a comment; GIFs are only for posts and comments. Pictures may not be available to you yet.
+  Adding pictures is optional and in beta, and nothing in this section applies unless you add one. If you have an account you can add a profile picture, a header picture, a photo of each bike in your garage, up to 4 pictures on a post, and one picture on a comment. One of the 4 on a post can be a GIF, and so can the picture on a comment; GIFs are only for posts, comments, direct messages and group chats. Pictures may not be available to you yet.
 </p>
 <p>
   What happens to a picture or GIF you add:
@@ -375,9 +380,9 @@
   Deleting a picture. Deleting a picture, the post or comment it is on, or your account removes its copies from our server straight away, and your private original is deleted within about 7 days of the upload. If a backup holds a copy, it is removed when that backup expires, within about two weeks. The one exception is a picture that is hidden for review or kept as evidence, which is hidden from everyone but is not deleted, even if you delete it or your account, until the law allows us to release it (section 14a).
 </p>
 
-<h2>13b. Direct messages and Zone chat (beta)</h2>
+<h2>13b. Direct messages, group chats and Zone chat (beta)</h2>
 <p>
-  Messages and Zone chat are optional and in beta, and nothing in this section applies unless you use them. They may not be available to you yet.
+  Messages, group chats and Zone chat are optional and in beta, and nothing in this section applies unless you use them. They may not be available to you yet.
 </p>
 <p>
   Direct messages. If you have an account you can send messages to another rider or to a business.
@@ -385,9 +390,21 @@
 <ul>
   <li>Who can message you is your choice in Settings &gt; Messages: only your friends (the default), also riders you follow or who follow you, or nobody at all (friends included). A rider who is not your friend can send you one message as a request, only if you allow it and you have both said you are 18 or older. You accept or decline it; if you decline, the sender is not told. A request nobody answers lapses after 30 days.</li>
   <li>A business can message you only to reply in a conversation you started, or if you follow it and have turned on messages from that business. A business's inbox can be read by the members of its team.</li>
-  <li>What we keep: the text of each message, any picture in it, who sent it to whom, and when. Messages are kept for 90 days and then deleted. You can take back a message you sent (it disappears for both of you) and clear a conversation from your own inbox (the other side keeps their copy). Deleting your account deletes your messages.</li>
+  <li>What we keep: the text of each message, any picture or GIF in it, any emoji reaction and who added it, who sent it to whom, and when. Messages are kept for 90 days and then deleted. You can take back a message you sent (it disappears for both of you) and clear a conversation from your own inbox (the other side keeps their copy). Deleting your account deletes your messages.</li>
   <li>Messages are not end-to-end encrypted. They travel over HTTPS and are stored on our server. Nobody on the Rider Wave team reads your messages unless one is reported. A reported message, and the messages around it, are copied into the report for the reviewer and kept as section 14a describes.</li>
-  <li>Pictures in messages are handled as section 13a describes (camera details and location tags removed). Every picture in a message is shown blurred to everyone, the sender included, until it is tapped. A picture is kept with its message and deleted with it, unless it is reported and kept as evidence.</li>
+  <li>Reactions. You can react to a message with one emoji. Everyone in the conversation can see it, and you can change it or take it away.</li>
+  <li>Pictures and GIFs in messages are handled as section 13a describes (camera details and location tags removed). Every picture or GIF in a message is shown blurred to everyone, the sender included, until it is tapped. A picture is kept with its message and deleted with it, unless it is reported and kept as evidence.</li>
+</ul>
+<p>
+  Group chats. A Rider Wave group can have its own chat for its members (up to 200), and a rider can start a chat with people they are allowed to message (up to 50).
+</p>
+<ul>
+  <li>Everyone in a group chat must have said they are 18 or older.</li>
+  <li>Who can see it. Everyone who is in the chat now can see its name, who else is in it, and the messages, pictures, GIFs and reactions sent since they joined. If you leave or are removed, you can no longer open it.</li>
+  <li>Joining. Members of a group are in its chat while they are in the group. In a chat a rider starts, friends of the rider who adds them join at once, and other people get an invitation they can accept or decline; if you decline, the rider who started the chat is not told. An invitation nobody answers lapses after 30 days.</li>
+  <li>Admins can remove any message in their chat. In a chat a rider started they can also add and remove people. A group's admins can let only admins post, or turn the group's chat off; admins can still read a chat that is off.</li>
+  <li>What we keep is the same as for direct messages, and for the same 90 days, along with the chat's name, its members and their roles. Group chats are not end-to-end encrypted. You can take back a message you sent. Deleting your account deletes your messages and reactions from every chat; other people's messages stay. Deleting a group deletes its chat, and a chat with nobody left in it is deleted.</li>
+  <li>Nobody on the Rider Wave team reads a group chat unless a message in it is reported. A reported message, and up to 10 messages before it, are copied into the report for the reviewer and kept as section 14a describes.</li>
 </ul>
 <p>
   Zone chat. A live chat for riders in one area, for a closed road, a traffic jam, a crash ahead or an emergency.
@@ -401,7 +418,7 @@
   <li>Zone chat is not an emergency service: in an emergency, call 911. Messages from other riders are not checked.</li>
 </ul>
 <p>
-  Blocking. Blocking a rider stops them messaging you and hides your messages from each other, in both directions. Anything you send can be saved, copied or screenshotted by the people who receive it, and we cannot take back a copy someone else made.
+  Blocking. Blocking a rider stops them messaging you and hides your messages from each other, in both directions, including in a group chat you are both in. Anything you send can be saved, copied or screenshotted by the people who receive it, and we cannot take back a copy someone else made.
 </p>
 
 <h2>14. Law enforcement and legal requests</h2>
