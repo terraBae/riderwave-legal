@@ -152,6 +152,7 @@
   <li>Map pictures and weather data that the map keeps on your phone so it loads faster</li>
   <li>Diagnostic log (on by default; you can turn it off in Settings → Test User Custom Development Settings): the app keeps a limited, rolling log of what it is doing, including your precise position and the time of each point, and the address of any picture that failed to load, so problems can be investigated. That full log is held on your iPhone for up to 7 days and leaves it only if you export it and choose where to send it; turning it off stops new entries. In test versions before version 4, an anonymous copy with the positions removed is also sent to the Rider Wave Server (section 4)</li>
   <li>Whether a route ended on its own when you arrived, so the app can ask what you want to do with it the next time you open it</li>
+  <li>Which announcements from Rider Wave you have already been shown, so each one appears only once</li>
   <li>App settings</li>
 </ul>
 <p>
@@ -175,6 +176,7 @@
   <li>Speed limit and current road (on, while you ride in drive mode): the last mile or so of your ride, up to your current position, and the direction you are heading are sent to the Rider Wave Server to find the road you are on, its name, its direction and its posted speed limit, and to notice quickly when you have left your route. This happens about every 500 feet and at most every 5 seconds, and not while you are stopped. It works wherever our server has maps, in any state. The server does not store or log them. It is off when address search is off.</li>
   <li>Weather radar (on by default): the radar map tiles for the area you are viewing.</li>
   <li>Traffic rerouting suggestions (on by default): see section 5.</li>
+  <li>Announcements from Rider Wave (on by default): when you open the app, or come back to it after half an hour or more, it asks our server for a short public message, for example about maintenance, an outage or a big update. Nothing about you is sent, not even an account or your position; the file is the same for everyone and your iPhone decides whether to show it. If our server does not answer, the app reads a copy of the same file from our public web page, which GitHub hosts (section 6).</li>
   <li>Hazard reports (section 6a): the server stores hazards and serves them to riders by map area. It does not store or log your position when you read them. Hazards along your route are worked out on your iPhone from those map areas, so your route is not sent for it.</li>
 </ul>
 <p>
@@ -216,6 +218,7 @@
   <li>U.S. National Weather Service (api.weather.gov): weather alerts</li>
   <li>RainViewer: radar imagery</li>
   <li>Map tile providers, including OpenFreeMap, OpenStreetMap-based sources and Esri: the map imagery itself</li>
+  <li>GitHub, which hosts our public web page: the copy of announcements from Rider Wave, only when our own server does not answer</li>
 </ul>
 <p>
   Rider Wave uses no account or key of its own with these services.
