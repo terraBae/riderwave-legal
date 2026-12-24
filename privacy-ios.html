@@ -153,6 +153,7 @@
   <li>Diagnostic log (on by default; you can turn it off in Settings → Test User Custom Development Settings): the app keeps a limited, rolling log of what it is doing, including your precise position and the time of each point, and the address of any picture that failed to load, so problems can be investigated. That full log is held on your iPhone for up to 7 days and leaves it only if you export it and choose where to send it; turning it off stops new entries. In test versions before version 4, an anonymous copy with the positions removed is also sent to the Rider Wave Server (section 4)</li>
   <li>Whether a route ended on its own when you arrived, so the app can ask what you want to do with it the next time you open it</li>
   <li>Which announcements from Rider Wave you have already been shown, so each one appears only once</li>
+  <li>The last 24 round trips the app suggested to you, as simplified lines, so that it can suggest different ones; Erase all removes them</li>
   <li>App settings</li>
 </ul>
 <p>
@@ -170,6 +171,7 @@
 </p>
 <ul>
   <li>Routes (on by default): the start, stops and destination of a route anywhere in the United States, and the direction you are heading when you are moving (so the route starts the right way), are sent so the server can calculate it. If you ask for a way home that avoids highways or tolls, or that uses different roads from the ride, the app sends the same kind of request; for "different roads" it also sends up to 40 points along the roads you just rode, so the server can steer away from them. Our server does not have maps for every state yet; that area is growing and may come to cover the whole country. A route it cannot calculate uses the public routing services in section 6 instead.</li>
+  <li>Round trips (in versions of the app that have them, and only when you ask for one, so there is nothing to turn off): your position or the start you pick, where you want to finish if that is somewhere else, how long you want to ride and whether to avoid tolls are sent so the server can suggest rides. When you look for places along a ride, the line of that ride and the kinds of place are sent; when you add stops, that line and the stops are sent. The server plans the rides from this and does not store or log it. To choose between rides it asks HERE about traffic in the area (section 5). The rides the app has already shown you are remembered only on your iPhone, so that it can show you different ones.</li>
   <li>Address search (on by default): your search text and your position, used to rank nearby results.</li>
   <li>Search as you type (on by default): the letters you have typed so far, and your position, to suggest places while you type. If you turn it off, searching works as before when you press Enter.</li>
   <li>Road name (on, while you ride in drive mode): your position, at most about once every 30 seconds and every 1,000 feet, is sent to look up the name of the road you are on for the small navigation card. It also gives the county and state for that card. It goes to the Rider Wave Server when address search is on, and to Nominatim (section 6) when it is off, or when the server does not answer or has no addresses in that area. Nothing is kept with it.</li>
@@ -198,6 +200,9 @@
 </p>
 <p>
   With the same switch on, the map also shows traffic on your route: when you look at a route before starting it, and every few minutes while you navigate, the app asks the Rider Wave Server for traffic in a few map squares of about 19 miles that your route passes through (only the squares, not your position or destination). The server asks HERE for slow roads, closures, crashes and roadworks in those squares and passes them back, and the app draws them on the map. The server keeps these answers in memory for about two minutes and does not store them.
+</p>
+<p>
+  Round trips. When you ask for a round trip (section 4), our server may ask HERE how traffic is moving in one area that covers the suggested rides, up to about 70 miles across. HERE receives that area from our server, not your position, the rides, your name or any identifier. The server keeps the answer in memory for about two minutes and does not store it. This does not depend on the switch above, because it happens only when you ask for a ride.
 </p>
 <p>
   Traffic along the whole route. In some versions, instead of asking for map squares, the app sends the Rider Wave Server a simplified line of your route (up to 300 points, without times) every few minutes while you navigate and when you look at a route before starting it. The server asks HERE for traffic speeds and incidents along that whole line and sends back which stretches are slow and which incidents lie on or near the route. HERE receives the route line (and a few points along it to match the road) from our server, not your name or any identifier. The server keeps the answer in memory for about two minutes and does not store your route.
